@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Ant Design customization */
+.ant-layout-header {
+  display: flex;
+  align-items: center;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .ant-layout-header {
+    padding: 0 16px;
+  }
+
+  .ant-card {
+    margin-bottom: 12px !important;
+  }
+
+  .ant-space {
+    width: 100%;
+  }
+
+  .ant-btn {
+    font-size: 14px;
+  }
+
+  /* Stack search and button on mobile */
+  .mobile-stack {
+    flex-direction: column !important;
+  }
+
+  .mobile-stack > * {
+    width: 100% !important;
+  }
+
+  /* Adjust modal for mobile */
+  .ant-modal {
+    max-width: calc(100vw - 32px) !important;
+    margin: 16px auto !important;
+  }
+
+  /* Make pagination more compact on mobile */
+  .ant-pagination {
+    font-size: 12px;
+  }
+
+  .ant-pagination-item {
+    min-width: 28px;
+  }
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .ant-layout-header {
+    padding: 0 20px;
+  }
+}
+
+/* Animation for todo items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ant-card {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Loading spinner customization */
+.ant-spin-dot-item {
+  background-color: #1677ff;
+}
+
+/* Custom scrollbar for filter panel */
+.filter-panel {
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+}
+
+/* Improve touch targets on mobile */
+@media (max-width: 768px) {
+  .ant-checkbox-wrapper {
+    padding: 4px;
+  }
+
+  .ant-btn-icon-only {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .ant-layout-header,
+  .ant-layout-footer,
+  .ant-btn,
+  .filter-panel {
+    display: none !important;
+  }
+
+  .ant-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
